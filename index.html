@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>CaseKeep – Study & Analytics</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <link rel="stylesheet" href="styles.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Blaka+Ink&display=swap" rel="stylesheet">
+</head>
+<body>
+  <header class="top-bar">
+    <h1 >CaseKeep 
+      <span class="arcane-sparkle"></span>
+      <span class="rune-circle"></span>
+    </h1>
+    <p class="tagline">Track your cases now, analyze them later.</p>
+  </header>
+
+  <main class="layout">
+    <!-- LEFT: Case input form -->
+    <section class="panel">
+      <h2>New Case Scroll</h2>
+      <form id="case-form">
+        <label>
+          Case Name
+          <input type="text" id="case-name" required />
+        </label>
+
+        <label>
+          Class / Course
+          <input type="text" id="case-class" placeholder="e.g. Contracts" />
+        </label>
+
+        <label>
+          Topic / Doctrine
+          <input type="text" id="case-topic" placeholder="e.g. Consideration" />
+        </label>
+
+        <label>
+          Difficulty (1–5)
+          <input type="number" id="case-difficulty" min="1" max="5" value="3" />
+        </label>
+
+        <label>
+          Tags (comma separated)
+          <input type="text" id="case-tags" placeholder="e.g. exam, policy, must-review" />
+        </label>
+
+        <label>
+          Notes
+          <textarea id="case-notes" rows="4"></textarea>
+        </label>
+
+        <button type="submit">Save Case</button>
+      </form>
+    </section>
+
+    <!-- RIGHT: Table + filters -->
+    <section class="panel">
+      <h2>Your Archives Of Knowledge</h2>
+
+      <div class="filters">
+        <input type="text" id="search-text" placeholder="Search by name/topic…" />
+        <select id="class-filter">
+          <option value="">All classes</option>
+        </select>
+      </div>
+
+      <table id="cases-table">
+        <thead>
+          <tr>
+            <th>Case</th>
+            <th>Class</th>
+            <th>Topic</th>
+            <th>Difficulty</th>
+            <th>Tags</th>
+            <th>Actions</th>
+          </tr>
+        </thead>
+        <tbody>
+          <!-- JS will inject rows here -->
+        </tbody>
+      </table>
+    </section>
+  </main>
+
+  <!-- FUTURE: Power BI section -->
+  <section class="panel wide">
+    <h2>Analytics (Power BI – Coming Soon)</h2>
+    <p class="hint">
+      This is where your Power BI report will be embedded to visualize study habits,
+      difficulty trends, and exam readiness.
+    </p>
+    <div id="powerbi-container">
+      <!-- JavaScript + Power BI JS library will embed a report here later -->
+    </div>
+  </section>
+
+  <script src="script.js"></script>
+</body>
+</html>
